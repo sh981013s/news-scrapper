@@ -1,10 +1,10 @@
 import styled from 'styled-components'
-import { FixedSizeList as List } from 'react-window'
 import { NewsArticle } from '../../adapters/types'
 import { NewsCard } from './NewsCard'
 
 const Container = styled.div`
   height: 100%;
+  overflow-y: auto;
   padding: ${({ theme }) => theme.spacing.lg};
 `
 
@@ -16,6 +16,12 @@ const EmptyState = styled.div`
   height: 100%;
   color: ${({ theme }) => theme.colors.textSecondary};
   font-size: 16px;
+`
+
+const ListContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: ${({ theme }) => theme.spacing.md};
 `
 
 interface NewsListProps {
@@ -33,29 +39,18 @@ export const NewsList: React.FC<NewsListProps> = ({ articles, selectedId, onSele
     )
   }
 
-  const Row = ({ index, style }: { index: number; style: React.CSSProperties }) => {
-    const article = articles[index]
-    return (
-      <div style={{ ...style, padding: '8px' }}>
-        <NewsCard
-          article={article}
-          isSelected={article.id === selectedId}
-          onClick={() => onSelect(article)}
-        />
-      </div>
-    )
-  }
-
   return (
     <Container>
-      <List
-        height={window.innerHeight - 100}
-        itemCount={articles.length}
-        itemSize={280}
-        width="100%"
-      >
-        {Row}
-      </List>
+      <ListContainer>
+        {articles.map((article) => (
+          <NewsCard
+            key={article.id}
+            article={article}
+            isSelected={article.id === selectedId}
+            onClick={() => onSelect(article)}
+          />
+        ))}
+      </ListContainer>
     </Container>
   )
 }
