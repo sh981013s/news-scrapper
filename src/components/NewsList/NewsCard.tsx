@@ -64,7 +64,7 @@ const Source = styled.span`
   font-weight: 600;
 `
 
-const Date = styled.span``
+const DateText = styled.span``
 
 interface NewsCardProps {
   article: NewsArticle
@@ -98,7 +98,7 @@ export const NewsCard: React.FC<NewsCardProps> = ({ article, isSelected, onClick
       <Description>{article.description}</Description>
       <Meta>
         <Source>{article.source}</Source>
-        <Date>{formatDate(article.publishedAt)}</Date>
+        <DateText>{formatDate(article.publishedAt)}</DateText>
       </Meta>
     </Card>
   )
