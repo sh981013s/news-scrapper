@@ -44,13 +44,16 @@ class GoogleNewsAdapter implements NewsAdapter<GoogleNewsResponse> {
     })
   }
 
-  async fetchNews(query: string = '', count: number = 100): Promise<GoogleNewsResponse> {
+  async fetchNews(query: string = '한국', count: number = 100): Promise<GoogleNewsResponse> {
     try {
-      // top-headlines 엔드포인트로 한국의 인기 뉴스 가져오기
-      const response = await axios.get('https://newsapi.org/v2/top-headlines', {
+      // everything 엔드포인트로 한국어 뉴스 검색
+      // sortBy: popularity로 인기순 정렬
+      const response = await axios.get('https://newsapi.org/v2/everything', {
         params: {
-          country: 'kr',
+          q: query,
+          language: 'ko',
           pageSize: Math.min(count, 100),
+          sortBy: 'popularity', // 인기순으로 정렬
           apiKey: this.apiKey,
         },
       })
