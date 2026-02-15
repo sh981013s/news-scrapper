@@ -1,10 +1,11 @@
 import { useQuery } from '@tanstack/react-query'
 import { NewsArticle, NewsSource } from '../adapters/types'
-import { naverAdapter, googleAdapter } from '../adapters'
+import { naverAdapter, googleAdapter, trendsAdapter } from '../adapters'
 
 const adapters = {
   naver: naverAdapter,
   google: googleAdapter,
+  trends: trendsAdapter,
 }
 
 export const useNews = (source: NewsSource) => {

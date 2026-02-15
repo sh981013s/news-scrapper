@@ -51,7 +51,9 @@ interface TabsProps {
 }
 
 const tabs: { value: NewsSource; label: string }[] = [
-  { value: 'google', label: 'Google News' },
+  { value: 'trends', label: '🔥 실시간 트렌드' },
+  { value: 'naver', label: 'Naver 뉴스' },
+  { value: 'google', label: 'NewsAPI' },
 ]
 
 export const Tabs: React.FC<TabsProps> = ({ activeTab, onTabChange }) => {

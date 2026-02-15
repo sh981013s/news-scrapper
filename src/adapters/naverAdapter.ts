@@ -36,15 +36,11 @@ class NaverNewsAdapter implements NewsAdapter<NaverNewsResponse> {
 
   async fetchNews(query: string = '뉴스', count: number = 100): Promise<NaverNewsResponse> {
     try {
-      const response = await axios.get('https://openapi.naver.com/v1/search/news.json', {
+      // Vercel 서버리스 함수를 통해 호출 (CORS 우회)
+      const response = await axios.get('/api/naver', {
         params: {
           query,
           display: count,
-          sort: 'date',
-        },
-        headers: {
-          'X-Naver-Client-Id': this.clientId,
-          'X-Naver-Client-Secret': this.clientSecret,
         },
       })
       return response.data

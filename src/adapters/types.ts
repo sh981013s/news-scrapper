@@ -14,4 +14,4 @@ export interface NewsAdapter<T> {
   fetchNews(query?: string, count?: number): Promise<T>
 }
 
-export type NewsSource = 'naver' | 'google'
+export type NewsSource = 'naver' | 'google' | 'trends'

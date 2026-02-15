@@ -13,7 +13,7 @@ interface NewsStore {
 }
 
 export const useNewsStore = create<NewsStore>((set) => ({
-  activeTab: 'google',
+  activeTab: 'trends',
   selectedNews: null,
   bookmarkedNews: [],
   searchQuery: '',
