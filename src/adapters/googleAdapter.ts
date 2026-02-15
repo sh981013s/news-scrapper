@@ -25,32 +25,38 @@ class GoogleNewsAdapter implements NewsAdapter<GoogleNewsResponse> {
   }
 
   transform(response: GoogleNewsResponse): NewsArticle[] {
-    return response.articles.map((article, index) => ({
-      id: `google-${Date.now()}-${index}`,
-      title: article.title || 'No title',
-      description: article.description || '',
-      content: article.content || article.description || '',
-      imageUrl: article.urlToImage,
-      source: article.source?.name || 'Google News',
-      publishedAt: new Date(article.publishedAt),
-      url: article.url,
-    }))
+    return response.articles.map((article, index) => {
+      // NewsAPI free tier는 콘텐츠를 잘라서 제공하므로 정리
+      let content = article.content || article.description || ''
+      // "[+4054 chars]" 같은 부분 제거
+      content = content.replace(/\[\+\d+\s+chars\]$/i, '').trim()
+
+      return {
+        id: `google-${Date.now()}-${index}`,
+        title: article.title || 'No title',
+        description: article.description || '',
+        content: content || '전체 내용을 보려면 원문 링크를 클릭하세요.',
+        imageUrl: article.urlToImage,
+        source: article.source?.name || 'NewsAPI',
+        publishedAt: new Date(article.publishedAt),
+        url: article.url,
+      }
+    })
   }
 
-  async fetchNews(query: string = 'korea', count: number = 100): Promise<GoogleNewsResponse> {
+  async fetchNews(query: string = '', count: number = 100): Promise<GoogleNewsResponse> {
     try {
-      const response = await axios.get('https://newsapi.org/v2/everything', {
+      // top-headlines 엔드포인트로 한국의 인기 뉴스 가져오기
+      const response = await axios.get('https://newsapi.org/v2/top-headlines', {
         params: {
-          q: query,
-          language: 'ko',
+          country: 'kr',
           pageSize: Math.min(count, 100),
-          sortBy: 'publishedAt',
           apiKey: this.apiKey,
         },
       })
       return { articles: response.data.articles || [] }
     } catch (error) {
-      console.error('Google News API error:', error)
+      console.error('NewsAPI error:', error)
       throw error
     }
   }
