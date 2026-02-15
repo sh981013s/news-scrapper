@@ -24,17 +24,39 @@ class GoogleNewsAdapter implements NewsAdapter<GoogleNewsResponse> {
     this.apiKey = import.meta.env.VITE_GOOGLE_NEWS_API_KEY || ''
   }
 
+  private cleanText(text: string): string {
+    if (!text) return ''
+
+    return text
+      // HTML 태그 제거
+      .replace(/<[^>]*>/g, '')
+      // HTML 엔티티 디코딩
+      .replace(/&nbsp;/g, ' ')
+      .replace(/&quot;/g, '"')
+      .replace(/&apos;/g, "'")
+      .replace(/&amp;/g, '&')
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>')
+      // "[+4054 chars]" 같은 부분 제거
+      .replace(/\[\+\d+\s+chars\]$/i, '')
+      // 연속된 공백을 하나로
+      .replace(/\s+/g, ' ')
+      // 연속된 점들 제거
+      .replace(/\.{2,}/g, '.')
+      // trim
+      .trim()
+  }
+
   transform(response: GoogleNewsResponse): NewsArticle[] {
     return response.articles.map((article, index) => {
-      // NewsAPI free tier는 콘텐츠를 잘라서 제공하므로 정리
-      let content = article.content || article.description || ''
-      // "[+4054 chars]" 같은 부분 제거
-      content = content.replace(/\[\+\d+\s+chars\]$/i, '').trim()
+      const title = this.cleanText(article.title || 'No title')
+      const description = this.cleanText(article.description || '')
+      const content = this.cleanText(article.content || article.description || '')
 
       return {
         id: `google-${Date.now()}-${index}`,
-        title: article.title || 'No title',
-        description: article.description || '',
+        title,
+        description,
         content: content || '전체 내용을 보려면 원문 링크를 클릭하세요.',
         imageUrl: article.urlToImage,
         source: article.source?.name || 'NewsAPI',

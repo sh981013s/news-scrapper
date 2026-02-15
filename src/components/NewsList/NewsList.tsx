@@ -42,12 +42,13 @@ export const NewsList: React.FC<NewsListProps> = ({ articles, selectedId, onSele
   return (
     <Container>
       <ListContainer>
-        {articles.map((article) => (
+        {articles.map((article, index) => (
           <NewsCard
             key={article.id}
             article={article}
             isSelected={article.id === selectedId}
             onClick={() => onSelect(article)}
+            rank={index + 1}
           />
         ))}
       </ListContainer>
